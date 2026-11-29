@@ -1,0 +1,54 @@
+# home-mcp
+
+A simple MCP (Model Context Protocol) server for testing and development.
+
+## Features
+
+- Health check endpoint  
+- Time zone-aware status reporting (UTC + CET)
+
+## Setup
+
+### Quick Start
+
+```bash
+uv run home-mcp
+```
+
+The server will start on `http://0.0.0.0:8765`
+
+### Docker Compose
+
+```bash
+docker-compose up -d
+```
+
+### Testing the Health Endpoint
+
+```bash
+# Check if server is running
+curl http://localhost:8765
+
+# Or with PowerShell
+Invoke-RestMethod -Uri "http://localhost:8765" -UseBasicParsing
+```
+
+## Project Structure
+
+```
+src/
+└── home_mcp/
+    ├── __init__.py
+    ├── config.py         # Server configuration
+    ├── main.py           # MCP server entry point
+    └── tools/
+        └── health.py     # Health check tool
+```
+
+## Docker Configuration
+
+See [compose.yml](compose.yml) for Docker Compose setup and [Dockerfile](Dockerfile) for containerization.
+
+## License
+
+MIT

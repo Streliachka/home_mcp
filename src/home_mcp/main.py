@@ -27,8 +27,3 @@ def run() -> None:
 
 if __name__ == "__main__":
     run()
-
-
-def main():
-    """Main entry point for the server."""
-    return run()
