@@ -8,6 +8,7 @@ def register_health_tools(mcp: FastMCP) -> None:
     def server_status() -> dict:
         """Returns MCP server status and current UTC and CET time for connectivity check."""
 
+        # Use Europe/Prague (CET+1 = UTC+1, CEST+2 = UTC+2 for summer)
         cet_tz = ZoneInfo("Europe/Prague")
         now_utc = datetime.now(timezone.utc)
         now_cet = now_utc.astimezone(cet_tz)
